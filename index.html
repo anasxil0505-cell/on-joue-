@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>ON JOUE — Trouve des partenaires de jeu près de toi</title>
+<meta name="claude:search" content="ON JOUE est un site avec page d'accueil, connexion et inscription pour trouver des partenaires de jeu (foot, padel, échecs, jeux de société) et organiser des parties. Design bleu outremer et jaune soleil, en français et en arabe, adapté au mobile et à l'ordinateur.">
+<meta name="description" content="ON JOUE réunit celles et ceux qui ont envie de jouer. Crée une partie ou rejoins-en une près de toi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 28'%3E%3Ccircle cx='14' cy='14' r='12' fill='%23FFC61A'/%3E%3Ccircle cx='26' cy='14' r='11' fill='none' stroke='%232335E0' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&family=Cairo:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#F7F6FF;--sf:#ECEAFF;--tx:#0F1230;--mu:#4F5380;--ac:#2335E0;--oa:#FFFFFF;--bi:#6B6F9E;--er:#B3173F;--sun:#FFC61A;--hero:#2335E0;--fb:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0E2B;--sf:#161A4A;--tx:#F4F3FF;--mu:#B4B6E0;--ac:#8E9BFF;--oa:#0C0E2B;--bi:#7F86C9;--er:#FF8CA3;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C0E2B;--sf:#161A4A;--tx:#F4F3FF;--mu:#B4B6E0;--ac:#8E9BFF;--oa:#0C0E2B;--bi:#7F86C9;--er:#FF8CA3;color-scheme:dark}
+:lang(ar){--fb:Cairo,"Segoe UI",Tahoma,sans-serif}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 1rem/1.6 var(--fb)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.hero :focus-visible{outline-color:#fff}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:2px solid var(--sf)}
+.bar{display:flex;align-items:center;gap:8px;min-height:64px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:800 1.35rem/1 var(--fb);letter-spacing:-.02em}
+.mark{width:40px;height:28px;color:var(--ac);flex:none}
+.hero .mark{color:#fff}
+nav{margin-inline-start:auto;display:flex;align-items:center;gap:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--ac);background:var(--ac);color:var(--oa);font:700 1rem var(--fb);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ac)}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:#0F1230}
+.btn.line{background:transparent;border-color:#fff;color:#fff}
+nav .btn{padding:0 14px;font-size:.95rem}
+.hero{background:var(--hero);color:#fff;position:relative;overflow:hidden}
+.hero .w{padding-top:56px;padding-bottom:64px;position:relative}
+h1{font:800 clamp(2.7rem,9vw,5.6rem)/1 var(--fb);letter-spacing:-.035em;margin:0 0 20px;max-width:11ch}
+:lang(ar) h1{letter-spacing:0;line-height:1.2}
+.lead{font-size:1.2rem;max-width:34rem;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.orbs{display:flex;margin-top:36px}
+.orbs i{width:84px;height:84px;border-radius:50%;display:block}
+.orbs i:first-child{background:var(--sun)}
+.orbs i:last-child{border:12px solid #fff;margin-inline-start:-28px}
+@media(min-width:900px){.orbs{position:absolute;inset-inline-end:6%;top:50%;transform:translateY(-50%);margin:0}.orbs i{width:240px;height:240px}.orbs i:last-child{border-width:34px;margin-inline-start:-80px;margin-top:110px}}
+.band{background:var(--sun);color:#0F1230}
+.band ul{list-style:none;margin:0;padding:22px 0;display:flex;flex-wrap:wrap;gap:4px 28px;font:800 clamp(1.3rem,4vw,2rem)/1.3 var(--fb)}
+section.s{padding:64px 0}
+h2{font:800 clamp(1.7rem,5vw,2.6rem)/1.15 var(--fb);letter-spacing:-.02em;margin:0 0 28px}
+h3{font:700 1.2rem/1.3 var(--fb);margin:0 0 6px}
+.g3{display:grid;gap:28px;margin:0;padding:0;list-style:none}
+@media(min-width:800px){.g3{grid-template-columns:repeat(3,1fr)}}
+.g3>*{border-top:3px solid var(--tx);padding-top:14px}
+.g3>*>p{margin:0;color:var(--mu)}
+ol.g3{counter-reset:n}
+ol.g3>li{counter-increment:n}
+ol.g3>li::before{content:counter(n);display:block;font:800 2.4rem/1 var(--fb);color:var(--ac);margin-bottom:6px}
+.alt{background:var(--sf)}
+.auth{max-width:440px;padding:56px 0 72px}
+.auth h1{font-size:clamp(2rem,7vw,3rem);max-width:none}
+label{display:block;font-weight:700;margin:18px 0 6px}
+input{width:100%;min-height:48px;padding:0 14px;border:2px solid var(--bi);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit}
+input[aria-invalid=true]{border-color:var(--er)}
+.err{color:var(--er);margin:6px 0 0;font-size:.9rem}
+.hint{color:var(--mu);font-size:.9rem;margin:6px 0 0}
+form .btn{width:100%;margin-top:24px}
+.sw{margin-top:18px}
+.sw a{font-weight:700;color:var(--ac)}
+footer{border-top:2px solid var(--sf);padding:28px 0;color:var(--mu);font-size:.9rem}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+#toast{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;max-width:420px;margin-inline:auto;padding:14px 18px;border-radius:14px;background:var(--tx);color:var(--bg);font-weight:700;transform:translateY(200%);transition:transform .2s}
+#toast.on{transform:none}
+@media(max-width:560px){.hl{display:none}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="w bar">
+<a class="logo" href="#home" aria-label="ON JOUE"><svg class="mark" viewBox="0 0 40 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="#FFC61A"/><circle cx="26" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="4"/></svg><span>ON JOUE</span></a>
+<nav><button class="btn ghost" id="lg" type="button" aria-label="Langue / اللغة">العربية</button><a class="btn ghost hl" href="#login" data-i="nl">Connexion</a><a class="btn" href="#signup" data-i="ns">Inscription</a></nav>
+</div></header>
+<main>
+<div data-v="home">
+<section class="hero"><div class="w">
+<h1 data-i="h1">Ce soir, on joue.</h1>
+<p class="lead" data-i="lead">ON JOUE réunit celles et ceux qui ont envie de jouer : foot, padel, échecs, jeux de société. Crée une partie ou rejoins-en une près de toi.</p>
+<div class="cta"><a class="btn sun" href="#signup" data-i="c1">Créer mon compte</a><a class="btn line" href="#login" data-i="c2">J'ai déjà un compte</a></div>
+<div class="orbs" aria-hidden="true"><i></i><i></i></div>
+</div></section>
+<div class="band"><div class="w"><ul><li data-i="g1">Football</li><li data-i="g2">Basket</li><li data-i="g3">Padel</li><li data-i="g4">Tennis</li><li data-i="g5">Échecs</li><li data-i="g6">Jeux de société</li></ul></div></div>
+<section class="s"><div class="w"><h2 data-i="ht">Comment ça marche</h2>
+<ol class="g3"><li><h3 data-i="s1t">Choisis ton jeu</h3><p data-i="s1d">Indique le sport ou le jeu, et ton niveau.</p></li><li><h3 data-i="s2t">Trouve une partie ou crée-la</h3><p data-i="s2d">Parcours les parties proches ou propose un lieu et une heure.</p></li><li><h3 data-i="s3t">Retrouvez-vous et jouez</h3><p data-i="s3d">Chacun confirme, puis la partie peut commencer.</p></li></ol></div></section>
+<section class="s alt"><div class="w"><h2 data-i="wt">Pensé pour jouer sans attendre</h2>
+<ul class="g3"><li><h3 data-i="f1t">Des parties à ton niveau</h3><p data-i="f1d">Ni trop facile, ni trop difficile.</p></li><li><h3 data-i="f2t">Des horaires souples</h3><p data-i="f2d">Matin, soir ou week-end : choisis ce qui t'arrange.</p></li><li><h3 data-i="f3t">Tout au même endroit</h3><p data-i="f3d">Lieu, heure et liste des joueurs sur une seule page.</p></li></ul></div></section>
+<section class="s"><div class="w"><h2 data-i="ft">Prêt·e à jouer ?</h2><a class="btn" href="#signup" data-i="c1">Créer mon compte</a></div></section>
+</div>
+<div data-v="login" hidden><div class="w auth">
+<h1 data-i="lt">Content de te revoir</h1>
+<form id="fl" novalidate>
+<label for="le" data-i="em">E-mail</label><input id="le" name="email" type="email" autocomplete="email"><p class="err" data-e="email" role="alert"></p>
+<label for="lp" data-i="pw">Mot de passe</label><input id="lp" name="pw" type="password" autocomplete="current-password"><p class="err" data-e="pw" role="alert"></p>
+<button class="btn" type="submit" data-i="lb">Se connecter</button>
+</form>
+<p class="sw"><span data-i="la">Pas encore de compte ?</span> <a href="#signup" data-i="laa">Rejoindre ON JOUE</a></p>
+<p class="hint" data-i="demo">Version de démonstration : aucun compte n'est réellement créé pour l'instant.</p>
+</div></div>
+<div data-v="signup" hidden><div class="w auth">
+<h1 data-i="st">Rejoins ON JOUE</h1>
+<form id="fs" novalidate>
+<label for="sn" data-i="nm">Prénom</label><input id="sn" name="name" autocomplete="given-name"><p class="err" data-e="name" role="alert"></p>
+<label for="se" data-i="em">E-mail</label><input id="se" name="email" type="email" autocomplete="email"><p class="err" data-e="email" role="alert"></p>
+<label for="sp" data-i="pw">Mot de passe</label><input id="sp" name="pw" type="password" autocomplete="new-password"><p class="hint" data-i="ph">8 caractères minimum</p><p class="err" data-e="pw" role="alert"></p>
+<button class="btn" type="submit" data-i="sb">Créer mon compte</button>
+</form>
+<p class="sw"><span data-i="sa">Déjà inscrit·e ?</span> <a href="#login" data-i="saa">Se connecter</a></p>
+<p class="hint" data-i="demo">Version de démonstration : aucun compte n'est réellement créé pour l'instant.</p>
+</div></div>
+</main>
+<footer><div class="w"><span>© 2026 ON JOUE</span><span data-i="demo">Version de démonstration : aucun compte n'est réellement créé pour l'instant.</span></div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const T={fr:{t0:"ON JOUE — Trouve des partenaires de jeu près de toi",t1:"Connexion — ON JOUE",t2:"Inscription — ON JOUE",nl:"Connexion",ns:"Inscription",h1:"Ce soir, on joue.",lead:"ON JOUE réunit celles et ceux qui ont envie de jouer : foot, padel, échecs, jeux de société. Crée une partie ou rejoins-en une près de toi.",c1:"Créer mon compte",c2:"J'ai déjà un compte",g1:"Football",g2:"Basket",g3:"Padel",g4:"Tennis",g5:"Échecs",g6:"Jeux de société",ht:"Comment ça marche",s1t:"Choisis ton jeu",s1d:"Indique le sport ou le jeu, et ton niveau.",s2t:"Trouve une partie ou crée-la",s2d:"Parcours les parties proches ou propose un lieu et une heure.",s3t:"Retrouvez-vous et jouez",s3d:"Chacun confirme, puis la partie peut commencer.",wt:"Pensé pour jouer sans attendre",f1t:"Des parties à ton niveau",f1d:"Ni trop facile, ni trop difficile.",f2t:"Des horaires souples",f2d:"Matin, soir ou week-end : choisis ce qui t'arrange.",f3t:"Tout au même endroit",f3d:"Lieu, heure et liste des joueurs sur une seule page.",ft:"Prêt·e à jouer ?",demo:"Version de démonstration : aucun compte n'est réellement créé pour l'instant.",lt:"Content de te revoir",em:"E-mail",pw:"Mot de passe",lb:"Se connecter",la:"Pas encore de compte ?",laa:"Rejoindre ON JOUE",st:"Rejoins ON JOUE",nm:"Prénom",ph:"8 caractères minimum",sb:"Créer mon compte",sa:"Déjà inscrit·e ?",saa:"Se connecter",e_nm:"Entre ton prénom.",e_em:"Entre une adresse e-mail valide.",e_pw:"Le mot de passe doit contenir au moins 8 caractères.",e_pl:"Entre ton mot de passe.",ok_in:"Content de te revoir sur ON JOUE.",ok_up:"Bienvenue sur ON JOUE, {n} !"},
+ar:{t0:"ON JOUE — ابحث عن شركاء اللعب قربك",t1:"تسجيل الدخول — ON JOUE",t2:"إنشاء حساب — ON JOUE",nl:"تسجيل الدخول",ns:"إنشاء حساب",h1:"الليلة، نلعب.",lead:"ON JOUE يجمع كل من يحب اللعب: كرة القدم، البادل، الشطرنج وألعاب الطاولة. أنشئ مباراة أو انضم إلى واحدة قريبة منك.",c1:"أنشئ حسابي",c2:"لدي حساب بالفعل",g1:"كرة القدم",g2:"كرة السلة",g3:"البادل",g4:"التنس",g5:"الشطرنج",g6:"ألعاب الطاولة",ht:"كيف يعمل",s1t:"اختر لعبتك",s1d:"حدّد الرياضة أو اللعبة ومستواك.",s2t:"ابحث عن مباراة أو أنشئها",s2d:"اطّلع على المباريات القريبة أو اقترح مكاناً وموعداً.",s3t:"التقوا والعبوا",s3d:"يؤكد الجميع حضورهم ثم تبدأ المباراة.",wt:"مصمم لتلعب دون انتظار",f1t:"مباريات على مستواك",f1d:"لا سهلة أكثر من اللازم ولا صعبة.",f2t:"مواعيد مرنة",f2d:"صباحاً أو مساءً أو في عطلة الأسبوع، اختر ما يناسبك.",f3t:"كل شيء في مكان واحد",f3d:"المكان والموعد وقائمة اللاعبين في صفحة واحدة.",ft:"جاهز للعب؟",demo:"نسخة تجريبية: لا يُنشأ أي حساب فعلي حالياً.",lt:"مرحباً بعودتك",em:"البريد الإلكتروني",pw:"كلمة المرور",lb:"تسجيل الدخول",la:"ليس لديك حساب؟",laa:"انضم إلى ON JOUE",st:"انضم إلى ON JOUE",nm:"الاسم الأول",ph:"8 أحرف على الأقل",sb:"أنشئ حسابي",sa:"لديك حساب؟",saa:"تسجيل الدخول",e_nm:"أدخل اسمك الأول.",e_em:"أدخل بريداً إلكترونياً صالحاً.",e_pw:"يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.",e_pl:"أدخل كلمة المرور.",ok_in:"مرحباً بعودتك إلى ON JOUE.",ok_up:"مرحباً بك في ON JOUE يا {n}!"}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],V=['home','login','signup'];
+let L=(navigator.language||'').slice(0,2)=='ar'?'ar':'fr',tm;
+try{L=localStorage.getItem('oj-lang')||L}catch(e){}
+function view(){const h=location.hash.slice(1),v=V.includes(h)?h:'home';$$('[data-v]').forEach(s=>s.hidden=s.dataset.v!=v);document.title=T[L]['t'+V.indexOf(v)];scrollTo(0,0)}
+function apply(){const d=document.documentElement;d.lang=L;d.dir=L=='ar'?'rtl':'ltr';$$('[data-i]').forEach(e=>e.textContent=T[L][e.dataset.i]);$('#lg').textContent=L=='ar'?'Français':'العربية';$$('.err').forEach(e=>e.textContent='');$$('input').forEach(i=>i.removeAttribute('aria-invalid'));view()}
+$('#lg').onclick=()=>{L=L=='ar'?'fr':'ar';try{localStorage.setItem('oj-lang',L)}catch(e){}apply()};
+addEventListener('hashchange',view);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),3500)}
+function check(f,rules){let ok=true,first;rules.forEach(([n,test,k])=>{const i=f.elements[n],bad=!test(i.value);i.setAttribute('aria-invalid',bad);f.querySelector('[data-e="'+n+'"]').textContent=bad?T[L][k]:'';if(bad){ok=false;first=first||i}});if(first)first.focus();return ok}
+const em=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim());
+$('#fl').onsubmit=e=>{e.preventDefault();const f=e.target;if(!check(f,[['email',em,'e_em'],['pw',v=>v.length>0,'e_pl']]))return;toast(T[L].ok_in);f.reset();location.hash='home'};
+$('#fs').onsubmit=e=>{e.preventDefault();const f=e.target;if(!check(f,[['name',v=>v.trim().length>0,'e_nm'],['email',em,'e_em'],['pw',v=>v.length>=8,'e_pw']]))return;toast(T[L].ok_up.replace('{n}',f.elements.name.value.trim()));f.reset();location.hash='home'};
+apply();
+</script>
+</body>
+</html>

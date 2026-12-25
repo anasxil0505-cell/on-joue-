@@ -1,0 +1,2 @@
+{"color":{"bg":"#0C0E2B","surface":"#161A4A","text":"#F4F3FF","text-muted":"#B4B6E0","accent":"#8E9BFF","on-accent":"#0C0E2B","border-input":"#7F86C9","danger":"#FF8CA3"},
+"pairs":[["text","bg"],["text","surface"],["text-muted","bg"],["text-muted","surface"],["on-accent","accent"],["accent","bg"],["danger","bg"],["border-input","bg","ui"]]}
