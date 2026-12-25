@@ -72,6 +72,26 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
 #toast.on{transform:none}
 @media(max-width:560px){.hl{display:none}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
+
+/* Match discovery */
+.match-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.filters input,.filters select{min-width:0;min-height:48px;padding:0 12px;border:2px solid var(--bi);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit}
+.matches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.match-card{background:var(--oa);border:2px solid var(--sf);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.match-card .sport{font-size:.82rem;font-weight:800;color:var(--ac);letter-spacing:.04em}
+.match-card h3{font-size:1.25rem}
+.match-meta{display:flex;flex-wrap:wrap;gap:7px 14px;color:var(--mu);font-size:.92rem}
+.match-card .btn{width:100%;margin-top:auto}
+.pill{display:inline-flex;align-self:flex-start;border-radius:999px;background:var(--sf);padding:4px 10px;font-size:.8rem;font-weight:700}
+.empty{grid-column:1/-1;padding:28px;text-align:center;border:2px dashed var(--bi);border-radius:16px;color:var(--mu)}
+#create-match{margin-top:24px;background:var(--sf);border-radius:18px;padding:20px}
+#create-match[hidden]{display:none}
+.create-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#create-match label{margin:8px 0 5px}
+#create-match input,#create-match select{min-height:46px;width:100%;padding:0 12px;border:2px solid var(--bi);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+#create-match .btn{margin-top:16px}
+@media(max-width:560px){.filters,.create-grid{grid-template-columns:1fr}.match-head .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -88,6 +108,20 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
 <div class="orbs" aria-hidden="true"><i></i><i></i></div>
 </div></section>
 <div class="band"><div class="w"><ul><li data-i="g1">Football</li><li data-i="g2">Basket</li><li data-i="g3">Padel</li><li data-i="g4">Tennis</li><li data-i="g5">Échecs</li><li data-i="g6">Jeux de société</li></ul></div></div>
+<section class="s"><div class="w">
+<div class="match-head"><div><h2 data-i="mt">Trouve ta prochaine partie</h2><p class="hint" data-i="md">Explore des exemples de parties et filtre selon tes envies.</p></div><button class="btn sun" id="show-create" type="button" data-i="mc">+ Créer une partie</button></div>
+<div class="filters"><input id="match-search" type="search" placeholder="Ville ou lieu" aria-label="Ville ou lieu"><select id="match-sport" aria-label="Sport"><option value="all" data-i="all">Tous les jeux</option><option value="Football">Football</option><option value="Basket">Basket</option><option value="Padel">Padel</option><option value="Tennis">Tennis</option><option value="Échecs">Échecs</option></select></div>
+<div class="matches" id="match-list" aria-live="polite"></div>
+<form id="create-match" hidden novalidate><h3 data-i="ct">Proposer une partie</h3><div class="create-grid">
+<div><label for="new-sport" data-i="sport">Jeu</label><select id="new-sport" required><option>Football</option><option>Basket</option><option>Padel</option><option>Tennis</option><option>Échecs</option></select></div>
+<div><label for="new-city" data-i="city">Ville / lieu</label><input id="new-city" required maxlength="60" placeholder="Ex. Rabat"></div>
+<div><label for="new-date" data-i="date">Date</label><input id="new-date" type="date" required></div>
+<div><label for="new-time" data-i="time">Heure</label><input id="new-time" type="time" required></div>
+<div><label for="new-level" data-i="level">Niveau</label><select id="new-level"><option value="Tous niveaux">Tous niveaux</option><option value="Débutant">Débutant</option><option value="Intermédiaire">Intermédiaire</option><option value="Avancé">Avancé</option></select></div>
+<div><label for="new-spots" data-i="spots">Places disponibles</label><select id="new-spots"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+</div><button class="btn" type="submit" data-i="publish">Publier la partie</button><button class="btn ghost" id="cancel-create" type="button" data-i="cancel">Annuler</button><p class="hint" data-i="local">Démo : la partie est enregistrée uniquement dans ce navigateur.</p></form>
+</div></section>
+
 <section class="s"><div class="w"><h2 data-i="ht">Comment ça marche</h2>
 <ol class="g3"><li><h3 data-i="s1t">Choisis ton jeu</h3><p data-i="s1d">Indique le sport ou le jeu, et ton niveau.</p></li><li><h3 data-i="s2t">Trouve une partie ou crée-la</h3><p data-i="s2d">Parcours les parties proches ou propose un lieu et une heure.</p></li><li><h3 data-i="s3t">Retrouvez-vous et jouez</h3><p data-i="s3d">Chacun confirme, puis la partie peut commencer.</p></li></ol></div></section>
 <section class="s alt"><div class="w"><h2 data-i="wt">Pensé pour jouer sans attendre</h2>
@@ -125,7 +159,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],V=[
 let L=(navigator.language||'').slice(0,2)=='ar'?'ar':'fr',tm;
 try{L=localStorage.getItem('oj-lang')||L}catch(e){}
 function view(){const h=location.hash.slice(1),v=V.includes(h)?h:'home';$$('[data-v]').forEach(s=>s.hidden=s.dataset.v!=v);document.title=T[L]['t'+V.indexOf(v)];scrollTo(0,0)}
-function apply(){const d=document.documentElement;d.lang=L;d.dir=L=='ar'?'rtl':'ltr';$$('[data-i]').forEach(e=>e.textContent=T[L][e.dataset.i]);$('#lg').textContent=L=='ar'?'Français':'العربية';$$('.err').forEach(e=>e.textContent='');$$('input').forEach(i=>i.removeAttribute('aria-invalid'));view()}
+function apply(){const d=document.documentElement;d.lang=L;d.dir=L=='ar'?'rtl':'ltr';$$('[data-i]').forEach(e=>e.textContent=T[L][e.dataset.i]);$('#lg').textContent=L=='ar'?'Français':'العربية';$$('.err').forEach(e=>e.textContent='');$('input').forEach(i=>i.removeAttribute('aria-invalid'));view();if(typeof renderMatches==='function')renderMatches()}
 $('#lg').onclick=()=>{L=L=='ar'?'fr':'ar';try{localStorage.setItem('oj-lang',L)}catch(e){}apply()};
 addEventListener('hashchange',view);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),3500)}
@@ -133,7 +167,48 @@ function check(f,rules){let ok=true,first;rules.forEach(([n,test,k])=>{const i=f
 const em=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim());
 $('#fl').onsubmit=e=>{e.preventDefault();const f=e.target;if(!check(f,[['email',em,'e_em'],['pw',v=>v.length>0,'e_pl']]))return;toast(T[L].ok_in);f.reset();location.hash='home'};
 $('#fs').onsubmit=e=>{e.preventDefault();const f=e.target;if(!check(f,[['name',v=>v.trim().length>0,'e_nm'],['email',em,'e_em'],['pw',v=>v.length>=8,'e_pw']]))return;toast(T[L].ok_up.replace('{n}',f.elements.name.value.trim()));f.reset();location.hash='home'};
-apply();
+
+Object.assign(T.fr,{mt:"Trouve ta prochaine partie",md:"Explore des exemples de parties et filtre selon tes envies.",mc:"+ Créer une partie",all:"Tous les jeux",ct:"Proposer une partie",sport:"Jeu",city:"Ville / lieu",date:"Date",time:"Heure",level:"Niveau",spots:"Places disponibles",publish:"Publier la partie",cancel:"Annuler",local:"Démo : la partie est enregistrée uniquement dans ce navigateur.",join:"Demander à rejoindre",today:"Aujourd'hui",tomorrow:"Demain",empty:"Aucune partie ne correspond à ta recherche.",joined:"Demande enregistrée dans cette démonstration.",created:"Ta partie a été ajoutée à la liste.",e_city:"Indique une ville ou un lieu.",e_date:"Choisis une date et une heure valides."});
+Object.assign(T.ar,{mt:"اعثر على مباراتك القادمة",md:"استكشف أمثلة للمباريات وصفِّ النتائج حسب رغبتك.",mc:"+ أنشئ مباراة",all:"كل الألعاب",ct:"اقترح مباراة",sport:"اللعبة",city:"المدينة / المكان",date:"التاريخ",time:"الساعة",level:"المستوى",spots:"الأماكن المتاحة",publish:"انشر المباراة",cancel:"إلغاء",local:"نسخة تجريبية: تُحفظ المباراة في هذا المتصفح فقط.",join:"اطلب الانضمام",today:"اليوم",tomorrow:"غداً",empty:"لا توجد مباريات تطابق بحثك.",joined:"تم تسجيل طلبك في هذه النسخة التجريبية.",created:"تمت إضافة مباراتك إلى القائمة.",e_city:"أدخل المدينة أو المكان.",e_date:"اختر تاريخاً ووقتاً صحيحين."});
+const samples=[
+{sport:"Football",city:"Témara",date:"2026-12-26",time:"18:00",level:"Tous niveaux",spots:3},
+{sport:"Padel",city:"Rabat",date:"2026-12-26",time:"19:30",level:"Intermédiaire",spots:2},
+{sport:"Basket",city:"Rabat",date:"2026-12-27",time:"17:00",level:"Débutant",spots:4},
+{sport:"Tennis",city:"Salé",date:"2026-12-28",time:"10:00",level:"Tous niveaux",spots:1},
+{sport:"Échecs",city:"Témara",date:"2026-12-27",time:"16:00",level:"Tous niveaux",spots:2}
+];
+let userMatches=[];
+function matchDate(d){const n=new Date(d+"T12:00:00");return n.toLocaleDateString(L==="ar"?"ar-MA":"fr-FR",{day:"numeric",month:"short"})}
+function renderMatches(){
+ const q=($('#match-search')?.value||"").trim().toLocaleLowerCase(),sp=$('#match-sport')?.value||"all";
+ const all=[...userMatches,...samples],found=all.filter(m=>(sp==="all"||m.sport===sp)&&m.city.toLocaleLowerCase().includes(q));
+ const list=$('#match-list');if(!list)return;
+ list.innerHTML="";
+ if(!found.length){const e=document.createElement('p');e.className='empty';e.textContent=T[L].empty;list.append(e);return}
+ found.forEach(m=>{
+ const card=document.createElement('article');card.className='match-card';
+ const sport=document.createElement('span');sport.className='sport';sport.textContent=m.sport.toUpperCase();
+ const title=document.createElement('h3');title.textContent=m.sport+" · "+m.city;
+ const meta=document.createElement('div');meta.className='match-meta';meta.textContent=matchDate(m.date)+" · "+m.time;
+ const level=document.createElement('span');level.className='pill';level.textContent=m.level;
+ const spots=document.createElement('p');spots.className='hint';spots.textContent=(L==="ar"?"الأماكن المتاحة: ":"Places disponibles : ")+m.spots;
+ const btn=document.createElement('button');btn.className='btn';btn.type='button';btn.textContent=T[L].join;btn.onclick=()=>toast(T[L].joined);
+ card.append(sport,title,meta,level,spots,btn);list.append(card);
+ });
+}
+$('#match-search').addEventListener('input',renderMatches);
+$('#match-sport').addEventListener('change',renderMatches);
+$('#show-create').onclick=()=>{$('#create-match').hidden=false;$('#new-city').focus()};
+$('#cancel-create').onclick=()=>{$('#create-match').hidden=true};
+$('#create-match').onsubmit=e=>{
+ e.preventDefault();const city=$('#new-city').value.trim(),date=$('#new-date').value,time=$('#new-time').value;
+ if(!city){toast(T[L].e_city);$('#new-city').focus();return}
+ if(!date||!time||new Date(date+"T"+time)<new Date()){toast(T[L].e_date);return}
+ userMatches.unshift({sport:$('#new-sport').value,city,date,time,level:$('#new-level').value,spots:Number($('#new-spots').value)});
+ e.target.reset();e.target.hidden=true;$('#match-search').value="";$('#match-sport').value="all";renderMatches();toast(T[L].created);
+};
+
+apply();renderMatches();
 </script>
 </body>
 </html>
