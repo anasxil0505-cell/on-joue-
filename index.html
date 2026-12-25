@@ -159,7 +159,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],V=[
 let L=(navigator.language||'').slice(0,2)=='ar'?'ar':'fr',tm;
 try{L=localStorage.getItem('oj-lang')||L}catch(e){}
 function view(){const h=location.hash.slice(1),v=V.includes(h)?h:'home';$$('[data-v]').forEach(s=>s.hidden=s.dataset.v!=v);document.title=T[L]['t'+V.indexOf(v)];scrollTo(0,0)}
-function apply(){const d=document.documentElement;d.lang=L;d.dir=L=='ar'?'rtl':'ltr';$$('[data-i]').forEach(e=>e.textContent=T[L][e.dataset.i]);$('#lg').textContent=L=='ar'?'Français':'العربية';$$('.err').forEach(e=>e.textContent='');$('input').forEach(i=>i.removeAttribute('aria-invalid'));view();if(typeof renderMatches==='function')renderMatches()}
+function apply(){const d=document.documentElement;d.lang=L;d.dir=L=='ar'?'rtl':'ltr';$$('[data-i]').forEach(e=>e.textContent=T[L][e.dataset.i]);$('#lg').textContent=L=='ar'?'Français':'العربية';$$('.err').forEach(e=>e.textContent='');$$('input').forEach(i=>i.removeAttribute('aria-invalid'));view();if(typeof renderMatches==='function')renderMatches()}
 $('#lg').onclick=()=>{L=L=='ar'?'fr':'ar';try{localStorage.setItem('oj-lang',L)}catch(e){}apply()};
 addEventListener('hashchange',view);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),3500)}
@@ -169,13 +169,14 @@ $('#fl').onsubmit=e=>{e.preventDefault();const f=e.target;if(!check(f,[['email',
 $('#fs').onsubmit=e=>{e.preventDefault();const f=e.target;if(!check(f,[['name',v=>v.trim().length>0,'e_nm'],['email',em,'e_em'],['pw',v=>v.length>=8,'e_pw']]))return;toast(T[L].ok_up.replace('{n}',f.elements.name.value.trim()));f.reset();location.hash='home'};
 
 Object.assign(T.fr,{mt:"Trouve ta prochaine partie",md:"Explore des exemples de parties et filtre selon tes envies.",mc:"+ Créer une partie",all:"Tous les jeux",ct:"Proposer une partie",sport:"Jeu",city:"Ville / lieu",date:"Date",time:"Heure",level:"Niveau",spots:"Places disponibles",publish:"Publier la partie",cancel:"Annuler",local:"Démo : la partie est enregistrée uniquement dans ce navigateur.",join:"Demander à rejoindre",today:"Aujourd'hui",tomorrow:"Demain",empty:"Aucune partie ne correspond à ta recherche.",joined:"Demande enregistrée dans cette démonstration.",created:"Ta partie a été ajoutée à la liste.",e_city:"Indique une ville ou un lieu.",e_date:"Choisis une date et une heure valides."});
-Object.assign(T.ar,{mt:"اعثر على مباراتك القادمة",md:"استكشف أمثلة للمباريات وصفِّ النتائج حسب رغبتك.",mc:"+ أنشئ مباراة",all:"كل الألعاب",ct:"اقترح مباراة",sport:"اللعبة",city:"المدينة / المكان",date:"التاريخ",time:"الساعة",level:"المستوى",spots:"الأماكن المتاحة",publish:"انشر المباراة",cancel:"إلغاء",local:"نسخة تجريبية: تُحفظ المباراة في هذا المتصفح فقط.",join:"اطلب الانضمام",today:"اليوم",tomorrow:"غداً",empty:"لا توجد مباريات تطابق بحثك.",joined:"تم تسجيل طلبك في هذه النسخة التجريبية.",created:"تمت إضافة مباراتك إلى القائمة.",e_city:"أدخل المدينة أو المكان.",e_date:"اختر تاريخاً ووقتاً صحيحين."});
+Object.assign(T.ar,{mt:"اعثر على مباراتك القادمة",md:"استكشف أمثلة للمباريات وصفِّ النتائج حسب رغبتك.",mc:"+ أنشئ مباراة",all:"كل الألعاب",ct:"اقترح مباراة",sport:"اللعبة",city:"المدينة / المكان",date:"التاريخ",time:"الساعة",level:"المستوى",spots:"الأماكن المتاحة",publish:"انشر المباراة",cancel:"إلغاء",local:"نسخة تجريبية: تُحفظ المباراة في هذا المتصفح فقط.",join:"اطلب الانضمام",today:"اليوم",tomorrow:"غداً",empty:"لا توجد مباريات تطابق بحثك.",joined:"تم تسجيل طلبك في هذه النسخة التجريبية.",created:"تمت إضافة مباراتك إلى القائمة.",e_city:"أدخل المدينة أو المكان.",e_date:"اختر تاريخاً ووقتاً صحيحين."});
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const samples=[
-{sport:"Football",city:"Témara",date:"2026-12-26",time:"18:00",level:"Tous niveaux",spots:3},
-{sport:"Padel",city:"Rabat",date:"2026-12-26",time:"19:30",level:"Intermédiaire",spots:2},
-{sport:"Basket",city:"Rabat",date:"2026-12-27",time:"17:00",level:"Débutant",spots:4},
-{sport:"Tennis",city:"Salé",date:"2026-12-28",time:"10:00",level:"Tous niveaux",spots:1},
-{sport:"Échecs",city:"Témara",date:"2026-12-27",time:"16:00",level:"Tous niveaux",spots:2}
+{sport:"Football",city:"Témara",date:day(1),time:"18:00",level:"Tous niveaux",spots:3},
+{sport:"Padel",city:"Rabat",date:day(1),time:"19:30",level:"Intermédiaire",spots:2},
+{sport:"Basket",city:"Rabat",date:day(2),time:"17:00",level:"Débutant",spots:4},
+{sport:"Tennis",city:"Salé",date:day(3),time:"10:00",level:"Tous niveaux",spots:1},
+{sport:"Échecs",city:"Témara",date:day(2),time:"16:00",level:"Tous niveaux",spots:2}
 ];
 let userMatches=[];
 function matchDate(d){const n=new Date(d+"T12:00:00");return n.toLocaleDateString(L==="ar"?"ar-MA":"fr-FR",{day:"numeric",month:"short"})}
